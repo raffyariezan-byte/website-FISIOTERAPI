@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="id"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf7f3">
+  <title>GerakPulih — Belajar Fisioterapi</title>
+  <style>
+    :root {
+      --ink: #18332c;
+      --muted: #61746e;
+      --green: #176b53;
+      --green-dark: #10523f;
+      --mint: #e5f4ed;
+      --cream: #f8f7f1;
+      --white: #fff;
+      --line: #dfe9e3;
+      --orange: #b76532;
+      --orange-bg: #fff0e4;
+      --shadow: 0 14px 40px rgba(21, 56, 44, .08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .shell {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(248, 247, 241, .94);
+      border-bottom: 1px solid rgba(223, 233, 227, .85);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      background: var(--green);
+      font-size: 1.25rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .nav-button:hover, .nav-button.active {
+      color: var(--green-dark);
+      background: var(--mint);
+    }
+
+    main { padding: 34px 0 70px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 30px;
+    }
+
+    .hero-copy, .hero-card, .panel, .case-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: clamp(25px, 5vw, 55px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 12px 0 14px;
+      font-size: clamp(2.1rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -.06em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+
+    h3 { margin: 0 0 8px; line-height: 1.25; }
+
+    p { margin: 0 0 14px; }
+
+    .subtext {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 17px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .button.primary { background: var(--green); color: white; }
+    .button.primary:hover { background: var(--green-dark); }
+    .button.secondary { color: var(--green-dark); background: var(--mint); }
+    .button.outline { color: var(--green-dark); background: white; border: 1px solid var(--line); }
+
+    .hero-card {
+      padding: 26px;
+      color: white;
+      background: var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+
+    .hero-card .big-icon { font-size: 3.2rem; }
+    .hero-card p { color: rgba(255,255,255,.82); }
+    .hero-card h2 { font-size: 1.6rem; }
+
+    .notice {
+      padding: 15px 17px;
+      border-radius: 15px;
+      color: #70451f;
+      background: var(--orange-bg);
+      border: 1px solid #f3d9c4;
+      font-size: .93rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 38px 0 17px;
+    }
+
+    .section-head p { color: var(--muted); margin: 0; }
+    .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .case-card {
+      padding: 22px;
+      box-shadow: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .case-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--mint);
+      font-size: 1.55rem;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .case-card p { color: var(--muted); font-size: .94rem; }
+
+    .text-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-weight: 850;
+    }
+
+    .panel {
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: none;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .info-box {
+      padding: 19px;
+      border-radius: 17px;
+      background: #f5faf7;
+      border: 1px solid var(--line);
+    }
+
+    .info-box p { color: var(--muted); margin-bottom: 0; }
+
+    .detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .detail-top .case-icon { flex: 0 0 auto; }
+
+    .exercise-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .exercise {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .exercise-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .exercise input {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--green);
+    }
+
+    .exercise p { margin: 7px 0 0; color: var(--muted); }
+
+    .meter {
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: #e7eee9;
+      margin: 10px 0 7px;
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      background: var(--green);
+      transition: width .25s ease;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .quiz-option:hover { border-color: var(--green); }
+    .quiz-option.correct { background: #e5f4ed; border-color: var(--green); }
+    .quiz-option.incorrect { background: #fff0e4; border-color: #d68b5b; }
+
+    .feedback { min-height: 26px; font-weight: 750; }
+
+    .back-row { margin-bottom: 17px; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      padding: 20px 0 34px;
+      color: var(--muted);
+      font-size: .9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    footer strong { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .topbar { padding: 12px 0; align-items: flex-start; flex-direction: column; gap: 8px; }
+      nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      .nav-button { white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { min-height: 220px; }
+      .grid { grid-template-columns: 1fr; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span> GerakPulih</div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-button active" data-page="home">Beranda</button>
+        <button class="nav-button" data-page="intro">Pengantar</button>
+        <button class="nav-button" data-page="cases">Studi kasus</button>
+        <button class="nav-button" data-page="about">Tentang</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home-page">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Belajar gerak, pahami pemulihan</div>
+          <h1>Kenali tubuh. Mulai bergerak dengan bijak.</h1>
+          <p class="subtext">Pengantar fisioterapi, contoh studi kasus, dan latihan edukatif dalam satu aplikasi sederhana.</p>
+          <div class="hero-actions">
+            <button class="button primary" data-go="cases">Jelajahi studi kasus <span aria-hidden="true">→</span></button>
+            <button class="button secondary" data-go="intro">Mulai dari pengantar</button>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="big-icon" aria-hidden="true">🌿</div>
+          <div>
+            <div class="eyebrow" style="color:#bce8d5">Catatan penting</div>
+            <h2>Latihan seharusnya terasa aman dan terkendali.</h2>
+            <p>Sesuaikan gerakan dengan kondisi diri. Bila ragu, mintalah arahan tenaga kesehatan.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="notice">
+        <strong>Untuk edukasi, bukan diagnosis.</strong> Contoh latihan di aplikasi ini bersifat umum dan tidak menggantikan pemeriksaan individual. Hentikan latihan jika muncul nyeri tajam, kebas, kelemahan, pusing, atau gejala memburuk.
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Belajar melalui contoh</div>
+          <h2 style="margin-top:6px">Pilih studi kasus</h2>
+          <p>Baca situasi, pahami tujuan, lalu lihat latihan edukatif yang berkaitan.</p>
+        </div>
+        <button class="button outline" data-go="cases">Lihat semua kasus</button>
+      </div>
+      <div id="home-cases" class="grid"></div>
+    </section>
+
+    <section id="intro-page" class="hidden">
+      <div class="panel">
+        <div class="eyebrow">Pengantar</div>
+        <h2 style="margin-top:7px">Apa itu fisioterapi?</h2>
+        <p class="subtext">Fisioterapi membantu seseorang menjaga atau meningkatkan kemampuan bergerak dan beraktivitas. Pendekatannya dapat mencakup edukasi, latihan gerak, penguatan, latihan keseimbangan, dan strategi untuk mengelola aktivitas.</p>
+        <div class="intro-grid">
+          <article class="info-box">
+            <h3>Tujuan yang umum</h3>
+            <p>Mendukung mobilitas, kekuatan, keseimbangan, fungsi sehari-hari, serta pemahaman seseorang tentang kondisinya.</p>
+          </article>
+          <article class="info-box">
+            <h3>Peran fisioterapis</h3>
+            <p>Melakukan penilaian, menyusun rencana sesuai kebutuhan, memantau respons, dan menyesuaikan program bersama pasien.</p>
+          </article>
+          <article class="info-box">
+            <h3>Latihan perlu disesuaikan</h3>
+            <p>Gerakan yang cocok untuk satu orang belum tentu tepat untuk orang lain. Kondisi kesehatan dan tahap pemulihan perlu dipertimbangkan.</p>
+          </article>
+          <article class="info-box">
+            <h3>Bergerak dengan aman</h3>
+            <p>Mulai perlahan dan dalam rentang yang nyaman. Jangan memaksakan gerakan untuk mengejar jumlah repetisi.</p>
+          </article>
+        </div>
+        <div class="notice" style="margin-top:18px">
+          <strong>Cari pertolongan medis segera</strong> untuk gejala serius seperti nyeri dada atau sesak napas, kelemahan mendadak, kehilangan kendali buang air, cedera berat, atau kondisi yang memburuk cepat.
+        </div>
+      </div>
+    </section>
+
+    <section id="cases-page" class="hidden">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <div class="eyebrow">Contoh edukatif</div>
+          <h2 style="margin-top:6px">Studi kasus</h2>
+          <p>Pilih kasus untuk membaca gambaran dan latihan yang berkaitan.</p>
+        </div>
+      </div>
+      <div id="all-cases" class="grid"></div>
+    </section>
+
+    <section id="detail-page" class="hidden">
+      <div class="back-row">
+        <button class="button outline" id="back-cases">← Kembali ke studi kasus</button>
+      </div>
+      <div id="case-detail"></div>
+    </section>
+
+    <section id="about-page" class="hidden">
+      <div class="panel">
+        <div class="eyebrow">Tentang aplikasi</div>
+        <h2 style="margin-top:7px">Belajar, bukan menggantikan konsultasi.</h2>
+        <p>GerakPulih adalah prototipe edukasi untuk membantu memahami konsep dasar fisioterapi melalui contoh kasus. Konten ini tidak dibuat sebagai resep latihan individual.</p>
+        <div class="notice">
+          Jika Anda memiliki kondisi medis, sedang dalam masa pemulihan operasi, hamil, pernah cedera serius, atau mengalami gejala baru, konsultasikan latihan kepada dokter atau fisioterapis terlebih dahulu.
+        </div>
+        <p class="muted" style="margin-top:18px">Data centang latihan hanya tersimpan sementara selama halaman ini terbuka. Aplikasi ini tidak mengirim atau menyimpan data pribadi.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell"><strong>GerakPulih</strong> · Materi edukasi umum. Sesuaikan aktivitas dengan kondisi dan arahan tenaga kesehatan.</div>
+  </footer>
+
+  <script>
+    const cases = [
+      {
+        id: "punggung",
+        icon: "🧍",
+        title: "Punggung bawah terasa kaku",
+        tag: "Mobilitas",
+        summary: "Contoh pekerja yang banyak duduk dan merasa kaku saat berdiri setelah bekerja.",
+        situation: "Rani, 32 tahun, banyak bekerja di depan komputer. Punggung bawahnya terasa kaku setelah duduk lama. Ia masih bisa berjalan dan tidak melaporkan cedera besar atau gejala lain dalam contoh ini.",
+        focus: "Tujuan edukatifnya adalah memahami pentingnya variasi posisi dan gerak ringan. Tidak ada satu postur yang wajib dipertahankan sepanjang hari.",
+        caution: "Contoh ini tidak mencakup nyeri berat, demam, riwayat trauma, kebas di area selangkangan, atau gangguan kendali buang air. Jika ada gejala tersebut, cari penilaian medis.",
+        exercises: [
+          ["Jeda gerak ringan", "Bangun atau ubah posisi secara berkala. Berjalan santai sebentar jika terasa nyaman; tidak perlu mengejar jarak tertentu."],
+          ["Ayunan panggul berdiri", "Berdiri dengan pegangan yang stabil. Gerakkan panggul kecil ke depan dan ke belakang dalam rentang nyaman selama beberapa kali."],
+          ["Peregangan posisi nyaman", "Pilih posisi berbaring atau duduk yang terasa nyaman, bernapas tenang, dan hindari memaksa rentang gerak."]
+        ],
+        quiz: {
+          question: "Apa langkah yang paling masuk akal untuk contoh ini?",
+          options: ["Mempertahankan satu postur tanpa bergerak seharian", "Mencoba variasi posisi dan gerak ringan yang nyaman", "Memaksakan peregangan sampai terasa sakit"],
+          answer: 1,
+          explanation: "Variasi posisi dan gerak ringan dapat menjadi pilihan edukatif. Respons setiap orang berbeda."
+        }
+      },
+      {
+        id: "pergelangan",
+        icon: "🦶",
+        title: "Pergelangan kaki terkilir ringan",
+        tag: "Gerak bertahap",
+        summary: "Contoh seseorang yang mengalami keseleo ringan dan mulai kembali bergerak dengan hati-hati.",
+        situation: "Dimas, 24 tahun, salah menginjak saat berjalan. Pergelangan kakinya sedikit bengkak dan terasa tidak nyaman. Dalam contoh ini, ia sudah mendapat penilaian bahwa cederanya ringan dan boleh mulai gerak sesuai toleransi.",
+        focus: "Pemulihan perlu bertahap. Kemampuan menumpu, tingkat bengkak, dan nyeri perlu diperhatikan. Diagnosis dan batas aktivitas sebaiknya ditentukan tenaga kesehatan.",
+        caution: "Cari penilaian medis jika tidak mampu menumpu, bentuk kaki berubah, nyeri atau bengkak berat, mati rasa, atau keluhan tidak membaik.",
+        exercises: [
+          ["Pompa pergelangan kaki", "Duduk atau berbaring. Arahkan ujung kaki perlahan ke atas lalu ke bawah dalam rentang yang nyaman."],
+          ["Gambar alfabet kecil", "Dengan kaki rileks, bayangkan ujung kaki menggambar beberapa huruf kecil. Hentikan jika nyeri bertambah."],
+          ["Alih beban ringan", "Hanya jika sudah nyaman menumpu dan tenaga kesehatan mengizinkan: berdiri dekat pegangan kokoh, alihkan beban sedikit ke sisi kiri dan kanan."]
+        ],
+        quiz: {
+          question: "Kapan latihan alih beban sebaiknya dilakukan?",
+          options: ["Saat sudah nyaman menumpu dan diizinkan sesuai kondisi", "Saat bentuk kaki berubah dan nyeri berat", "Dengan memaksa walau kaki terasa tidak stabil"],
+          answer: 0,
+          explanation: "Latihan berdiri perlu mempertimbangkan kemampuan menumpu, kestabilan, dan arahan tenaga kesehatan."
+        }
+      },
+      {
+        id: "leher",
+        icon: "💻",
+        title: "Leher kaku setelah bekerja",
+        tag: "Gerak leher",
+        summary: "Contoh pekerja yang mengalami kaku ringan setelah lama menggunakan laptop.",
+        situation: "Sari, 29 tahun, merasa lehernya kaku setelah rapat daring berjam-jam. Tidak ada kecelakaan atau benturan. Ia ingin mencoba jeda gerak singkat yang tidak menambah keluhan.",
+        focus: "Tujuan edukatifnya adalah mengubah posisi secara berkala dan mencoba gerak lembut yang terasa nyaman. Pengaturan kerja dapat berbeda untuk setiap orang.",
+        caution: "Periksa ke tenaga kesehatan bila keluhan mengikuti cedera, disertai nyeri menjalar, kebas atau kelemahan lengan, pusing berat, atau gejala yang memburuk.",
+        exercises: [
+          ["Putaran leher kecil", "Duduk tegak dengan bahu rileks. Menoleh sedikit ke kanan dan kiri tanpa memaksa, lalu kembali ke tengah."],
+          ["Tarik bahu perlahan", "Dengan lengan rileks, gerakkan bahu sedikit ke belakang lalu lepaskan. Bernapas normal dan hindari menegang."],
+          ["Jeda dari layar", "Alihkan pandangan dari layar dan ubah posisi secara berkala. Atur perangkat agar nyaman dilihat."]
+        ],
+        quiz: {
+          question: "Bagaimana sebaiknya memulai gerak leher?",
+          options: ["Dengan gerakan lembut dalam rentang nyaman", "Dengan memutar cepat sampai berbunyi", "Dengan menahan napas dan memaksa gerakan"],
+          answer: 0,
+          explanation: "Gerak lembut dan nyaman lebih sesuai untuk contoh edukatif ini; jangan memaksa atau mengejar bunyi sendi."
+        }
+      }
+    ];
+
+    const pageIds = ["home", "intro", "cases", "detail", "about"];
+
+    function showPage(page) {
+      pageIds.forEach(id => {
+        const section = document.getElementById(id + "-page");
+        if (section) section.classList.toggle("hidden", id !== page);
+      });
+      document.querySelectorAll(".nav-button").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page || (page === "detail" && button.dataset.page === "cases"));
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cardMarkup(item) {
+      return `
+        <article class="case-card">
+          <div class="case-icon" aria-hidden="true">${item.icon}</div>
+          <span class="tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
+          <button class="text-button" data-open-case="${item.id}">Buka kasus <span aria-hidden="true">→</span></button>
+        </article>`;
+    }
+
+    function renderCards() {
+      document.getElementById("home-cases").innerHTML = cases.map(cardMarkup).join("");
+      document.getElementById("all-cases").innerHTML = cases.map(cardMarkup).join("");
+    }
+
+    function openCase(id) {
+      const item = cases.find(entry => entry.id === id);
+      if (!item) return;
+
+      document.getElementById("case-detail").innerHTML = `
+        <div class="panel">
+          <div class="detail-top">
+            <div>
+              <span class="tag">${item.tag}</span>
+              <h2>${item.title}</h2>
+              <p class="muted">${item.summary}</p>
+            </div>
+            <div class="case-icon" aria-hidden="true">${item.icon}</div>
+          </div>
+
+          <div class="intro-grid">
+            <div class="info-box">
+              <h3>Gambaran kasus</h3>
+              <p>${item.situation}</p>
+            </div>
+            <div class="info-box">
+              <h3>Fokus edukatif</h3>
+              <p>${item.focus}</p>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Latihan edukatif</div>
+              <h2 style="margin-top:6px">Coba dengan hati-hati</h2>
+              <p>Pilih gerakan yang nyaman. Tidak perlu memaksakan jumlah atau rentang gerak.</p>
+            </div>
+          </div>
+
+          <div class="notice"><strong>Perhatian:</strong> ${item.caution}</div>
+          <div class="exercise-list" id="exercise-list">
+            ${item.exercises.map((exercise, index) => `
+              <label class="exercise">
+                <div class="exercise-title">
+                  <input type="checkbox" class="exercise-check" aria-label="Tandai ${exercise[0]} selesai">
+                  <div>
+                    <h3>${index + 1}. ${exercise[0]}</h3>
+                    <p>${exercise[1]}</p>
+                  </div>
+                </div>
+              </label>`).join("")}
+          </div>
+          <div style="margin-top:18px">
+            <strong id="progress-text">Progres latihan: 0 dari ${item.exercises.length}</strong>
+            <div class="meter" role="progressbar" aria-label="Progres latihan" aria-valuemin="0" aria-valuemax="${item.exercises.length}" aria-valuenow="0">
+              <div class="meter-fill" id="progress-fill"></div>
+            </div>
+            <button class="button outline" id="reset-progress">Atur ulang centang</button>
+          </div>
+
+          <div class="info-box" style="margin-top:24px">
+            <div class="eyebrow">Cek pemahaman</div>
+            <h3 style="margin-top:7px">${item.quiz.question}</h3>
+            <div class="quiz-options">
+              ${item.quiz.options.map((option, index) => `<button class="quiz-option" data-answer="${index}">${option}</button>`).join("")}
+            </div>
+            <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>`;
+
+      showPage("detail");
+      setupExerciseProgress(item);
+      setupQuiz(item);
+    }
+
+    function setupExerciseProgress(item) {
+      const checks = [...document.querySelectorAll(".exercise-check")];
+      const fill = document.getElementById("progress-fill");
+      const text = document.getElementById("progress-text");
+      const bar = document.querySelector('[role="progressbar"]');
+
+      function update() {
+        const completed = checks.filter(check => check.checked).length;
+        fill.style.width = `${(completed / checks.length) * 100}%`;
+        text.textContent = `Progres latihan: ${completed} dari ${checks.length}`;
+        bar.setAttribute("aria-valuenow", completed);
+      }
+
+      checks.forEach(check => check.addEventListener("change", update));
+      document.getElementById("reset-progress").addEventListener("click", () => {
+        checks.forEach(check => check.checked = false);
+        update();
+      });
+    }
+
+    function setupQuiz(item) {
+      const options = [...document.querySelectorAll(".quiz-option")];
+      const feedback = document.getElementById("quiz-feedback");
+      options.forEach(option => {
+        option.addEventListener("click", () => {
+          options.forEach(button => button.classList.remove("correct", "incorrect"));
+          const choice = Number(option.dataset.answer);
+          if (choice === item.quiz.answer) {
+            option.classList.add("correct");
+            feedback.textContent = "Tepat. " + item.quiz.explanation;
+            feedback.style.color = "var(--green-dark)";
+          } else {
+            option.classList.add("incorrect");
+            feedback.textContent = "Belum tepat. " + item.quiz.explanation;
+            feedback.style.color = "var(--orange)";
+          }
+        });
+      });
+    }
+
+    document.addEventListener("click", event => {
+      const nav = event.target.closest(".nav-button");
+      if (nav) showPage(nav.dataset.page);
+
+      const go = event.target.closest("[data-go]");
+      if (go) showPage(go.dataset.go);
+
+      const open = event.target.closest("[data-open-case]");
+      if (open) openCase(open.dataset.openCase);
+    });
+
+    document.getElementById("back-cases").addEventListener("click", () => showPage("cases"));
+
+    renderCards();
+  </script>
+
+
+</body></html>
